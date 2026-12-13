@@ -1,4 +1,4 @@
-// تدريباتُ «نافس» — القراءة (الصفّ الثالث): نصوصٌ وأسئلةُ اختيارٍ من متعدّد على نمطِ الاختبارِ الوطنيّ
+// تدريباتُ «نافس» — الدراسات الاجتماعية: نصوصٌ وأسئلةُ اختيارٍ من متعدّد على نمطِ الاختبارِ الوطنيّ
 import { $, $$, AR, store, star, toast, shuf, good, bad } from './kit.js';
 import { NAFES as NF, FAHM, UNITS_META } from './units/index.js';
 const DS = { nafes: NF, fahm: FAHM };
@@ -21,8 +21,8 @@ export function nafesHub(main, sel, kind = 'nafes') {
   if (sel === 'all') return runExam(main, allSets(), 'اختبارُ ' + NAME() + ' الشامل');
   if (KIND === 'fahm') return fahmHub(main);
   const units = Object.keys(NAFES).map(Number);
-  main.innerHTML = `<div class="card nfhead"><h2>🎯 تدريباتٌ على نمطِ اختبارِ «نافس» — القراءة</h2>
-    <p>في اختبارِ نافس تقرأُ نصًّا قصيرًا (أدبيًّا أو معلوماتيًّا) ثم تجيبُ عن أسئلةِ اختيارٍ من متعدّد: معنى كلمة، ومعلومةٌ وردت في النصّ، واستنتاج، والفكرةُ الرئيسة… وغيرها.</p>
+  main.innerHTML = `<div class="card nfhead"><h2>🎯 تدريباتٌ على نمطِ اختبارِ «نافس» — الدراسات الاجتماعية</h2>
+    <p>في اختبارِ نافس تقرأُ نصًّا قصيرًا مأخوذًا من المقرر ثم تجيبُ عن أسئلةِ اختيارٍ من متعدّد: معنى كلمة، ومعلومةٌ وردت في النصّ، واستنتاج، والفكرةُ الرئيسة… وغيرها.</p>
     <p class="meta">هذه نصوصٌ وأسئلةٌ تدريبيّةٌ محاكية، أُعِدّت لموضوعاتِ وحداتِ الكتاب، وليست من الاختبارِ الرسميّ.</p></div>
     <div class="units nfunits">${units.map(n => `<a class="unit" href="#/${KIND}/${n}"><span class="un">${AR(n)}</span><span class="ut">${uTitle(n)}<small>${AR(NAFES[n].length)} نصوص · ${AR(NAFES[n].reduce((s, P) => s + P.qs.length, 0))} سؤالًا${best(n) != null ? ` · أفضلُ نتيجة ${AR(best(n))}٪` : ''}</small></span></a>`).join('')}
     <a class="unit test" href="#/${KIND}/all"><span class="un">⏱️</span><span class="ut">اختبارُ نافس الشامل<small>نصٌّ من كلِّ وحدة · وقتٌ محدّد · تقريرٌ بالمهارات</small></span></a></div>

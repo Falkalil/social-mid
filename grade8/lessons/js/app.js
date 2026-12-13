@@ -47,7 +47,7 @@ function home() {
   const nb = n => `<span class="un">${n}</span>`;
   const itemLink = id => { const U = ITEM(id); return `<a class="unit ${U.kind === 'test' ? 'test' : U.kind === 'entry' ? 'entry' : 'lesson'}" href="#/u/${id}">${nb(U.badge)}<span class="ut">${U.t}<small>ص ${AR(U.p[0])}–${AR(U.p[1])}</small></span></a>`; };
   main.innerHTML = `${lastI ? `<a class="resume" href="#/u/${last}">▶ تابعْ من حيثُ توقّفت: <b>${lastI.t}</b></a>` : ''}
-    <div class="hero"><img src="${PIMG(1)}" alt=""><div><span class="tag">الصف الثاني المتوسط · الجزء الأول</span><h2>الدراسات الاجتماعية</h2><p>الوحدات الثلاث: الدولة الأموية · الدولة العباسية والدول المتتابعة · الجغرافيا — اقرأ، وطابق الخرائط والخطوط الزمنية، والعب لتتعلّم.</p></div></div>
+    <div class="hero"><img src="${PIMG(1)}" alt=""><div><span class="tag">الصف الثاني المتوسط · الجزء الأول</span><h2>الدراسات الاجتماعية</h2><p>الوحدات الأربع: الدولة الأموية · الدولة العباسية والدول المتتابعة · الجغرافيا · أغلفة كوكب الأرض — اقرأ، وطابق الخرائط والخطوط الزمنية، والعب لتتعلّم.</p></div></div>
     <div class="hgrid"><a class="hcard tools" href="#/tools">🎡<b>أدواتُ الصفّ</b><small>العجلة · اختيارٌ عشوائيّ · مجموعات · مؤقّت</small></a></div>
     ${UNITS_META.map(M => `<section class="chap" style="--c:${M.c}"><div class="chh"><span class="chn">${M.n ? AR(M.n) : '★'}</span><div><b>${M.t}</b><small>ص ${AR(M.p[0])}–${AR(M.p[1])}</small></div>${hasNafes(M.n) ? `<a class="nfchip" href="#/nafes/${M.n}">🎯 نافس</a>` : ''}</div>
       <div class="units">${M.items.filter(ITEM).map(itemLink).join('')}</div></section>`).join('')}
